@@ -9,8 +9,9 @@ def compute_focus_level(hours_slept):
     elif hours_slept >= 5:
         focus = "Medium"
     else:
-        focus == "Low"
+        focus = "Low"
     print("Focus level:", focus)
+    return focus
 
 
 def select_tasks(focus_level):
@@ -42,6 +43,7 @@ def estimate_durations(tasks):
         else:
             durations[task] = 15
     print("Estimated durations:", durations)
+    return durations
 
 
 def execute_schedule(durations):
@@ -51,7 +53,7 @@ def execute_schedule(durations):
         if durations[task] < time_budget:
             print("Executing:", task)
             time_budget -= durations[task]
-            completed += task
+            completed.append(task)
         else:
             print("Skipping:", task, "- Not enough time")
     return completed
@@ -77,8 +79,8 @@ def main():
         print("No tasks selected. Exiting.")
         return
 
-    estimate_durations(tasks)
-    completed = execute_schedule(tasks)
+    durations=estimate_durations(tasks)
+    completed = execute_schedule(durations)
     summarize(completed, tasks)
 
 
