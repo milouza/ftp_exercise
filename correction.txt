@@ -1,0 +1,10 @@
+1.there is no focus return in compute_focus_level method(just print it)
+2.task is not a list for the "medium" case  correction -> ["Emails", "Documentation"]
+3.line 12 focus = "low" (equality not comparison)
+4.there is no duration return in estimate_durations method(just print it)(we need it for execute_schedule method)
+5. in method execute_schedule line56 completed is a list and task is a string so we use append
+ cmpleted+=task  -->  completed.append(task)
+6.in our main execute_schedule expect a dictionary of durations not a list of task names
+ so we edit the two line first one create duration dic then edit execute_schedule 
+ estimate_durations(tasks)                 ---->        durations=estimate_durations(tasks)
+ completed = execute_schedule(tasks)       ---->        completed = execute_schedule(durations)
