@@ -1,0 +1,144 @@
+===============================================================================================
+                                     code analysis                                                                                              
+===============================================================================================
+Before corrections , the system has to be described : 
+it is composed of 6 functions , one of it considered as the main function 
+the first function is used for determining focus level , which is stored as a string variable 
+it functions according to the hours of sleep variable that is set by the main function 
+it starts with a check for unrealistic sleeping patterns (less than 0 or more than 24 hours), it checks for one of the cases and then 
+it returns the focus level.
+the second function selects tasks according to focus level , it starts with a task list , this task list tends to grow using the task.append 
+what happens is that you get more tasks according to the focus level : NOTICE , MEDIUM AND LOW ARE NOT USING THE APPEND COMMAND 
+the low version can work : because it overwrites the itinial task list with a new one , the medium version does not (because it treats the tasks as a counter)
+else , we get an unknown task level 
+next is the estimate duration function , it creates a blank dictionary (if that works , i'll have to check) then dynamically appends time estimation according to 
+the contents of the task list , next is the execute scheduel function , it gives a time budget (hard coded as 4 hours) and documents completed tasks then skipps tasks 
+this is followed by the summary , it summarizes both planned , completed and missed tasks (notice that the missed tasks are determined using a substraction)
+main denotes an example usage 
+
+=============================What should be changed=============================================
+1- this code would benifit greatly from OOP 
+2- the way the task list is grown in the task selection function 
+2.1-logic errors for either verification or assignment 
+3- the way the dictionaries are being updated in the time allocation function 
+4- possibly the summary substraction 
+5- check the returns , some of them are missing 
+=============================debuging===========================================================
+1- break points have been added at the end of each function to analyse all the function updates 
+================================================================================================
+                                Functions post correction                                       
+================================================================================================
+======================================fct 1 ====================================================
+only one state returned the focus level , which automatically leads to program failure , ivalid became a focus level
+def compute_focus_level(hours_slept):
+    if hours_slept < 0 or hours_slept > 24:
+        focus="invalid"
+        return focus
+    elif hours_slept >= 8:
+        focus = "High"
+        print("Focus level:", focus)
+        return focus
+    elif hours_slept >= 5:
+        focus = "Medium"
+        print("Focus level:", focus)
+        return focus
+    else:
+        focus == "Low"
+        print("Focus level:", focus)
+        return focus
+ 
+==================================fct 2 ======================================================
+1- the checks have been changed to assignments
+def select_tasks(focus_level):
+    tasks = []
+    if focus_level := "High":
+        tasks.append("Deep Work")
+        tasks.append("Team Sync")
+        tasks.append("Creative Writing")
+    elif focus_level := "Medium":
+        tasks += "Emails", "Documentation"
+    elif focus_level := "Low":
+        tasks = ["Break", "Stretching", "Meditation"]
+    else:
+        print("Unknown focus level")
+    return tasks
+2. the way the task list is being updated was changed :
+def select_tasks(focus_level):
+    tasks = []
+    if focus_level := "High":
+        tasks.append("Deep Work")
+        tasks.append("Team Sync")
+        tasks.append("Creative Writing")
+    elif focus_level := "Medium":
+        tasks.append ("Emails", "Documentation")
+    elif focus_level := "Low":
+        tasks.appends ("Break", "Stretching", "Meditation") 
+    else:
+        print("Unknown focus level")
+    return tasks
+2.1 the := caused problems (walrus operator) , it has been retransformed back to a comparison 
+3. append should only add one item at a time : 
+
+def select_tasks(focus_level):
+    tasks = []
+    if focus_level == "High":
+        tasks.append("Deep Work")
+        tasks.append("Team Sync")
+        tasks.append("Creative Writing")
+    elif focus_level == "Medium":
+        tasks.append("Emails")
+        tasks.append("Documentation")
+    elif focus_level == "Low":
+        tasks.append("Break")
+        tasks.append("stretching")
+        tasks.append("Meditation")
+    else:
+        print("Unknown focus level")
+    return tasks
+
+4. durations should use a dicitonary , then use comparisons, also , the return has been added for this function 
+def estimate_durations(tasks):
+    durations = {}
+    for task in tasks:
+        if task == "Deep Work":
+            durations[task] = 180
+        elif task in ["Emails", "Documentation"]:
+            durations[task] = 45
+        elif task == "Team Sync":
+            durations[task] = 30
+        elif task == "Creative Writing":
+            durations[task] = 60
+        else:
+            durations['task'] = 15
+    print("Estimated durations:", durations)
+    return durations 
+
+5. bad update methode was changed to the append methode : 
+completed should be a list here 
+def execute_schedule(durations):
+    completed = []
+    time_budget = 240  # 4 hours
+    for task in durations:
+        if durations[task] < time_budget:
+            print("Executing:", task)
+            time_budget -= durations[task]
+            completed.append(task)
+        else:
+            print("Skipping:", task, "- Not enough time")
+    return completed
+===============================================at this point type error starts happening at the durations function==============
+This is caused because estimated durations used to give lists , which couldn't be fed directly to the summarization function because of the lack of a proper return statement  
+def main():
+    hours_slept = 6
+    focus = compute_focus_level(hours_slept)
+
+    tasks = select_tasks(focus)
+    if len(tasks) == 0:
+        print("No tasks selected. Exiting.")
+        return
+
+    estimated_dur = estimate_durations(tasks)
+    completed = execute_schedule(estimated_dur)
+    summerized = summarize(completed, tasks)
+    return estimated_dur, summerized
+
