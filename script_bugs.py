@@ -1,5 +1,5 @@
 # Activity Planner System
-# Simulates planning tasks over a day with decision-making and summary reporting
+
 
 def compute_focus_level(hours_slept):
     if hours_slept < 0 or hours_slept > 24:
@@ -9,8 +9,9 @@ def compute_focus_level(hours_slept):
     elif hours_slept >= 5:
         focus = "Medium"
     else:
-        focus == "Low"
-    print("Focus level:", focus)
+        focus = "Low"
+    return focus  # Added return statement
+
 
 def select_tasks(focus_level):
     tasks = []
@@ -18,13 +19,14 @@ def select_tasks(focus_level):
         tasks.append("Deep Work")
         tasks.append("Team Sync")
         tasks.append("Creative Writing")
-    elif focus_level=="Medium" :
+    elif focus_level == "Medium":
         tasks += "Emails", "Documentation"
-    elif focus_level = "Low":
+    elif focus_level == "Low":
         tasks = ["Break", "Stretching", "Meditation"]
     else:
         print("Unknown focus level")
-    return tasks
+    return tasks  # Added return statement
+
 
 def estimate_durations(tasks):
     durations = {}
@@ -37,43 +39,51 @@ def estimate_durations(tasks):
             durations[task] = 30
         elif task == "Creative Writing":
             durations[task] = 60
-        else
+        else:
             durations[task] = 15
-    print("Estimated durations:", durations)
+    return durations  # Added return statement
+
 
 def execute_schedule(durations):
     completed = []
     time_budget = 240  # 4 hours
     for task in durations:
-        if durations[task] < time_budget:
+        if durations[task] <= time_budget:
             print("Executing:", task)
             time_budget -= durations[task]
-            completed += task
+            completed.append(task)
         else:
             print("Skipping:", task, "- Not enough time")
-    return completed
+    return completed  # Added return statement
+
 
 def summarize(completed_tasks, planned_tasks):
     print("Summary:")
     print("Planned:", planned_tasks)
     print("Completed:", completed_tasks)
-    missed = set(planned_tasks) -set(completed_tasks)
+    missed = set(planned_tasks) - set(completed_tasks)
     if len(missed) > 0:
         print("Missed:", missed)
     else:
         print("All tasks completed!")
 
+
 def main():
     hours_slept = 6
     focus = compute_focus_level(hours_slept)
+    if focus == "invalid":
+        print("Invalid hours of sleep. Exiting.")
+        return
 
     tasks = select_tasks(focus)
     if len(tasks) == 0:
         print("No tasks selected. Exiting.")
         return
 
-    estimate_durations(tasks)
-    completed = execute_schedule(tasks)
+    durations = estimate_durations(tasks)  # Using the returned value
+    completed = execute_schedule(durations)
     summarize(completed, tasks)
 
-main()
+
+if __name__ == "__main__":
+    main()

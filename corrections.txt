@@ -1,0 +1,7 @@
+1. Fixed incorrect use of '=' instead of '==' in the 'select_tasks' function.
+2. Corrected the 'compute_focus_level' function to return the focus level instead of just printing it.
+3. Added missing ':' after 'else' in the 'estimate_durations' function.
+4. Fixed the use of 'completed += task' to 'completed.append(task)' in the 'execute_schedule' function.
+5. Ensured all relevant functions return their computed values for use by other functions.
+6. Corrected the 'focus' assignment in 'compute_focus_level' to use '=' instead of '=='.
+7. Updated the 'main' function to properly use the return values from helper functions.
