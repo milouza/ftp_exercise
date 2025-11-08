@@ -1,0 +1,25 @@
+Erreur 1 : dans la fonction compute_focus_level : elif focus_level = "Low".
+Correction : remplacé par elif focus_level == "Low"
+
+Erreur 2 : pas de retour de la variable focus dans la fonction compute_focus_level.
+Correction : ajout de return focus à la fin
+
+Erreur 3 : dans la fonction select_tasks : tasks += "Emails", "Documentation" ne créait pas une liste.
+Correction : remplacé par tasks += ["Emails", "Documentation"]
+
+Erreur 4 : dans la fonction estimate_durations : pas de return durations.
+Correction : ajout de return durations à la fin
+
+Erreur 5 : dans la fonction estimate_durations : else manquait un deux-points.
+Correction : ajouté : à la fin de la ligne else
+
+Erreur 6 : dans la fonction execute_schedule : completed += task.
+Correction : remplacé par completed.append(task)
+
+Erreur 7 : dans main() : appel execute_schedule(tasks) au lieu de passer les durées.
+Correction : remplacé par :
+durations = estimate_durations(tasks)
+completed = execute_schedule(durations)
+
+Erreur 8 : conventions PEP8 (flake8) : espaces manquants et mauvaise séparation entre fonctions.
+Correction : ajout de deux lignes vides entre les fonctions et suppression des espaces inutiles
